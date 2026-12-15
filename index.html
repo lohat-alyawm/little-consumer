@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
+<meta http-equiv="Cache-Control" content="no-store, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>ميدو في السوبر ماركت</title>
@@ -1058,8 +1060,12 @@
   window.__medoState = function(){
     if (!G) return null;
     return {lane:G.lane, ground:G.ground, over:G.over, left:Math.round(G.left), score:G.score, cart:G.cart, receipts:G.receipts,
-      objs:G.objs.map(function(o){ return {k:o.kind, l:o.lane, z:o.z, n:o.p?o.p.k:""}; }), bursts:G.bursts.length, pops:G.pops.length};
+      objs:G.objs.map(function(o){ return {k:o.kind, l:o.lane, z:o.z, n:o.p?o.p.k:""}; }), bursts:G.bursts.length, pops:G.pops.length,
+      heroX: project(0, G.laneF).x, W: W, H: H};
   };
+  if ("serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).catch(function(){});
+  }
 })();
 </script>
 </body>
