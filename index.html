@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
-<script>var BUILD="20261215161209";</script>
+<script>var BUILD="20261215161415";</script>
 <script>
 /* لو الملف اللي على الجهاز قديم، نعيد التحميل بنسخة جديدة — الكاش بيفصل بالـURL */
 (function(){
@@ -1119,15 +1119,19 @@
   function buildHowTable(){
     var box = document.getElementById("ptable");
     if (box.dataset.built) return;
+    var fmt = new Intl.NumberFormat("ar-EG");
+    function plus(n){ return "+" + fmt.format(n); }
+    function minus(n){ return "\u2212" + fmt.format(Math.abs(n)); }
     var rows = [
-      {k:"healthy",    t:"صحي: لبن، مياه، فاكهة",        v:"+٥٠", c:"up"},
-      {k:"staple",     t:"أساسي: عيش، أرز، جبنة",         v:"+٢٠", c:"up"},
-      {k:"junk",       t:"غير صحي: شيبسي، بسكويت",        v:"+٥",  c:"up"},
-      {k:"damaged",    t:"بايت أو بدون ملصق",              v:"−١٠", c:"down"},
-      {k:"receipt",    t:"خدت الفاتورة",                    v:"+١٥٠", c:"up"},
-      {k:"missReceipt",t:"فوّتت الفاتورة",                  v:"−١٠٠", c:"down"},
-      {k:"ad",         t:"خبطت في إعلان مضلل",              v:"الجولة تخلص", c:"zero"}
+      {k:"healthy",    t:"صحي: لبن، مياه، فاكهة",        v: plus(POINTS.healthy),        c:"up"},
+      {k:"staple",     t:"أساسي: عيش، أرز، جبنة",         v: plus(POINTS.staple),         c:"up"},
+      {k:"junk",       t:"غير صحي: شيبسي، بسكويت",        v: plus(POINTS.junk),           c:"up"},
+      {k:"damaged",    t:"بايت أو بدون ملصق",              v: minus(POINTS.damaged),       c:"down"},
+      {k:"receipt",    t:"خدت الفاتورة",                    v: plus(POINTS.receipt),        c:"up"},
+      {k:"missReceipt",t:"فوّتت الفاتورة",                  v: minus(POINTS.missReceipt),   c:"down"},
+      {k:"ad",         t:"خبطت في إعلان مضلل",              v:"الجولة تخلص",                c:"zero"}
     ];
+
     rows.forEach(function(r){
       var row = document.createElement("div"); row.className = "prow";
       row.appendChild(iconCanvas(r.k, 34));
