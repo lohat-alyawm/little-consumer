@@ -1,5 +1,5 @@
 /* ميدو في السوبر ماركت — الشبكة الأول، والكاش احتياطي بس */
-var CACHE = "medo-v1";
+var CACHE = "medo-v2";
 self.addEventListener("install", function(e){ self.skipWaiting(); });
 self.addEventListener("activate", function(e){
   e.waitUntil(caches.keys().then(function(keys){

@@ -1,6 +1,20 @@
 <!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
+<script>var BUILD="20261215155630";</script>
+<script>
+/* لو الملف اللي على الجهاز قديم، نعيد التحميل بنسخة جديدة — الكاش بيفصل بالـURL */
+(function(){
+  try{
+    fetch("version.txt?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.text(); }).then(function(v){
+      v = (v || "").trim();
+      if (v && v !== BUILD && location.search.indexOf("v=" + v) === -1){
+        location.replace(location.pathname + "?v=" + v);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
 <meta http-equiv="Cache-Control" content="no-store, max-age=0">
 <meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
@@ -283,7 +297,7 @@
     G = {
       running:false, over:false, t:0, left:ROUND_SECONDS,
       score:0, cart:0, receipts:0, missedReceipts:0, dodged:0, hits:0, damaged:0,
-      lane:1, laneF:1, runPhase:0, land:0, jump:0, vy:0, ground:true, speed:0.5,
+      lane:1, laneF:1, cartF:1, runPhase:0, land:0, jump:0, vy:0, ground:true, speed:0.5,
       objs:[], spawnAt:0.4, receiptAt:6, shake:0, toasts:[], pops:[], bursts:[], stumble:0,
       startedAt:0, paused:false
     };
@@ -336,7 +350,8 @@
     if (G.left <= 0) { G.left = 0; return finish("خلص الوقت"); }
 
     // الحارة بتتحرك بنعومة مش بقفزة
-    G.laneF += (G.lane - G.laneF) * Math.min(1, dt * 9);
+    G.laneF += (G.lane - G.laneF) * Math.min(1, dt * 11);   // تعديل ناعم ~٢٠٠ مللي، ولو جه سحب تاني وهو بيتحرك بيمتزج مع الهدف الجديد
+    G.cartF += (G.laneF - G.cartF) * Math.min(1, dt * 6.5);  // العربية بتتأخر شوية وراه
 
     // النطة: طلوع سريع ونزول بتقل، ولما ينزل بيبان أثر على الأرض
     if (!G.ground){
@@ -640,7 +655,8 @@
     drawShelves(t);
     drawFloor(t);
     if (G){
-      var objs = G.objs.slice().sort(function(a,b){ return b.z - a.z; });
+      G.objs.sort(function(a,b){ return b.z - a.z; });   // في المكان، بدون مصفوفة جديدة كل فريم
+      var objs = G.objs;
       for (var i=0;i<objs.length;i++) drawObj(objs[i], t);
       drawHero(t);
       drawBursts();
@@ -803,7 +819,7 @@
 
     if (HERO_ART){
       var img = HERO_IMG();
-      if (img && img.complete) { ctx.drawImage(img, x - s*0.8, y - s*1.9, s*1.6, s*2.1); drawCart(x + s*0.74, y + s*0.02, s); return; }
+      if (img && img.complete) { ctx.drawImage(img, x - s*0.8, y - s*1.9, s*1.6, s*2.1); drawCart(project(0, G.cartF).x + s*0.74, y + s*0.02, s); return; }
     }
 
     ctx.save();
@@ -890,7 +906,7 @@
       ctx.restore();
     }
 
-    drawCart(x + s*0.74, y + s*0.02, s);
+    drawCart(project(0, G.cartF).x + s*0.74, y + s*0.02, s);
   }
 
   var _img = null;
