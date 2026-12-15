@@ -14,5 +14,5 @@ PY
 git add -A
 git -c user.name=lohat-alyawm -c user.email=hvgpor@mail.instinct.com commit -q -m "${1:-deploy: build $ID}"
 GIT_SSH_COMMAND='ssh -i /tmp/gh_key -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes -o UserKnownHostsFile=/tmp/known_hosts' \
-  git push git@github.com:lohat-alyawm/medo-market.git HEAD:main
+  git push git@github.com:lohat-alyawm/little-consumer.git HEAD:main
 echo "deployed build $ID"

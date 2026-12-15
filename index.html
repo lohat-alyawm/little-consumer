@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
-<script>var BUILD="20261215155757";</script>
+<script>var BUILD="20261215160911";</script>
 <script>
 /* لو الملف اللي على الجهاز قديم، نعيد التحميل بنسخة جديدة — الكاش بيفصل بالـURL */
 (function(){
@@ -19,7 +19,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>ميدو في السوبر ماركت</title>
+<title>المستهلك الصغير — ميدو في السوبر ماركت</title>
 <meta name="theme-color" content="#2e7d5b">
 <meta name="description" content="لعبة جري للأطفال: ميدو بيجمع المنتجات السليمة في عربيته، بياكل الفاتورة، وبينط فوق الإعلانات المضللة.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232e7d5b'/%3E%3Ccircle cx='50' cy='40' r='16' fill='%23f6d3ae'/%3E%3Crect x='30' y='58' width='40' height='26' rx='8' fill='%23f6d3ae'/%3E%3C/svg%3E">
@@ -61,7 +61,8 @@
   .screen.on{display:grid}
   .panel{width:100%;max-width:440px;background:var(--paper);border-radius:24px;padding:20px 18px;
     box-shadow:0 18px 40px rgba(12,26,20,.28);text-align:center}
-  .panel h1{margin:6px 0 4px;font-size:27px;line-height:1.2;letter-spacing:-.4px}
+  .panel h1{margin:6px 0 2px;font-size:28px;line-height:1.15;letter-spacing:-.4px}
+  .panel .sub{font-size:14px;font-weight:700;color:#5f7d6d;margin:0 0 6px}
   .panel h2{margin:0 0 10px;font-size:22px}
   .panel p{margin:6px 0;font-size:14.5px;color:#41524a;line-height:1.6}
   .btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
@@ -101,7 +102,7 @@
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="لعبة ميدو في السوبر ماركت"></canvas>
+<canvas id="c" aria-label="لعبة المستهلك الصغير"></canvas>
 
 <div id="hud" class="layer" style="pointer-events:none">
   <div class="hudrow">
@@ -118,7 +119,8 @@
 <!-- البداية -->
 <section id="sc-start" class="screen on">
   <div class="panel">
-    <h1>ميدو في السوبر ماركت</h1>
+    <h1>المستهلك الصغير</h1>
+    <div class="sub">ميدو في السوبر ماركت</div>
     <p>ميدو رايح يتسوّق. ساعده يجمع المنتجات السليمة في العربية، وياخد <b>الفاتورة</b>، ويعدّي من <b>الإعلانات المضللة</b>.</p>
     <div class="howto" id="howto">
       <div>
