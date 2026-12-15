@@ -49,13 +49,13 @@
   .panel h2{margin:0 0 10px;font-size:22px}
   .panel p{margin:6px 0;font-size:14.5px;color:#41524a;line-height:1.6}
   .btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-  button.big{border:0;border-radius:16px;padding:15px 18px;font:inherit;font-size:18px;font-weight:800;
-    background:var(--green);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--green-dark)}
+  button.big{border:0;border-radius:16px;padding:18px 18px;font:inherit;font-size:20px;font-weight:800;letter-spacing:.2px;
+    background:var(--green);color:#fff;cursor:pointer;box-shadow:0 6px 0 var(--green-dark),0 10px 22px rgba(30,90,60,.18)}
   button.big:active{transform:translateY(2px);box-shadow:0 2px 0 var(--green-dark)}
   button.big.alt{background:#f3ead6;color:var(--ink);box-shadow:0 4px 0 #ded1b6}
   .howto{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0 4px}
-  .howto div{background:#f2ecdc;border-radius:14px;padding:9px 6px;font-size:12px;line-height:1.35}
-  .howto svg{width:32px;height:32px;display:block;margin:0 auto 4px;fill:none;stroke:var(--green-dark);stroke-linecap:round;stroke-linejoin:round}
+  .howto div{background:#f6f1e4;border-radius:12px;padding:8px 6px;font-size:11.5px;line-height:1.3;color:#6d7c72}
+  .howto svg{width:26px;height:26px;display:block;margin:0 auto 3px;fill:none;stroke:#7f9287;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   body.returning #howto{grid-template-columns:1fr}
   body.returning #howto div:nth-child(2), body.returning #howto div:nth-child(3){display:none}
   body.returning #howto svg{width:26px;height:26px}
@@ -725,10 +725,13 @@
       var h = horizonY*0.13;
 
       // المنتجات واقفة على الرف
-      var tw = TILE_W * 0.62, th = TILE_H * 0.62;
+      var tw = TILE_W * (r===1 ? 0.56 : 0.62), th = TILE_H * 0.62;
       var scroll = (t * (9 + r*5)) % tw;
-      for (var x=-tw; x<W+tw; x+=tw){
-        ctx.drawImage(shelfTile, x - scroll, y - th, tw, th);
+      var k = 0;
+      for (var x=-tw; x<W+tw; x+=tw, k++){
+        var jx = (((k*7 + r*3) % 5) / 5 - 0.5) * tw * 0.16;        // إزاحة صغيرة
+        var js = 0.93 + (((k*5 + r*2) % 7) / 7) * 0.12;            // مقاس مختلف شوية
+        ctx.drawImage(shelfTile, x - scroll + jx, y - th*js, tw*js, th*js);
       }
 
       // لوح الرف: حرف أمامي + لمعة من فوق
@@ -746,10 +749,12 @@
 
     // قوائم الرفوف كل مسافة عشان تبان وحدة عرض مش شريط لون
     var upright = W*0.55;
+    var uTop = horizonY*0.72;
+    var uBot = horizonY*0.74 + 2*(horizonY*0.16) + horizonY*0.13*0.22;   // تنتهي مع آخر لوح رف
     for (var u=-upright; u<W+upright; u+=upright){
       var ux = u - ((t*9) % upright);
-      ctx.fillStyle = "rgba(120,92,58,.30)";
-      ctx.fillRect(ux, horizonY*0.72, Math.max(4, W*0.012), horizonY*0.5);
+      ctx.fillStyle = "rgba(120,92,58,.20)";
+      ctx.fillRect(ux, uTop, Math.max(3, W*0.010), uBot - uTop);
     }
   }
 
