@@ -501,13 +501,18 @@
     var g = ctx.createLinearGradient(0,0,0,horizonY);
     g.addColorStop(0, "#dff1e6"); g.addColorStop(1, "#bfe0cb");
     ctx.fillStyle = g; ctx.fillRect(0,0,W,horizonY);
+    // شريط علوي هادي ورا شريط النقاط
+    var scrim = ctx.createLinearGradient(0, 0, 0, horizonY*0.42);
+    scrim.addColorStop(0, "rgba(223,241,230,.96)");
+    scrim.addColorStop(1, "rgba(223,241,230,0)");
+    ctx.fillStyle = scrim; ctx.fillRect(0, 0, W, horizonY*0.42);
     // بوسترات
     var pw = Math.min(180, W*0.30), ph = pw*0.52, gap = W*0.10;
     var scroll = (t*14) % (pw + gap);
     for (var i=-1;i<Math.ceil(W/(pw+gap))+1;i++){
       var p = POSTERS[((i%POSTERS.length)+POSTERS.length)%POSTERS.length];
       var x = i*(pw+gap) - scroll + gap*0.5;
-      var y = horizonY*0.18;
+      var y = horizonY*0.34;
       ctx.save();
       ctx.fillStyle = p.c; roundRect(x, y, pw, ph, 8); ctx.fill();
       ctx.strokeStyle = "rgba(0,0,0,.08)"; ctx.lineWidth = 1; ctx.stroke();
