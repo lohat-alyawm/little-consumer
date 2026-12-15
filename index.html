@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
-<script>var BUILD="20261215160911";</script>
+<script>var BUILD="20261215161209";</script>
 <script>
 /* لو الملف اللي على الجهاز قديم، نعيد التحميل بنسخة جديدة — الكاش بيفصل بالـURL */
 (function(){
@@ -64,6 +64,40 @@
   .panel h1{margin:6px 0 2px;font-size:28px;line-height:1.15;letter-spacing:-.4px}
   .panel .sub{font-size:14px;font-weight:700;color:#5f7d6d;margin:0 0 6px}
   .panel h2{margin:0 0 10px;font-size:22px}
+  /* ---------- صفحة إزاي تلعب ---------- */
+  #sc-how .panel{max-height:calc(100vh - 24px);overflow:auto;text-align:start;padding:16px 14px 0}
+  #sc-how .btns{position:sticky;bottom:0;background:linear-gradient(to top,var(--paper) 68%,rgba(253,248,236,0));padding:10px 0 14px;margin-top:10px}
+  #sc-how .lead{font-size:13.5px}
+  #sc-how .why li{font-size:12.5px;padding:7px 9px}
+  #sc-how h2{text-align:center;margin:2px 0 6px;font-size:24px}
+  #sc-how .lead{margin:0 0 12px;font-size:14px;line-height:1.6;text-align:center;color:#31473b}
+  #sc-how h3{margin:14px 0 8px;font-size:15px;color:#1d5a40;display:flex;align-items:center;gap:7px}
+  #sc-how h3:before{content:"";width:8px;height:8px;border-radius:50%;background:#2e8b63;display:inline-block}
+  .ctrl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cbox{background:#f4eddd;border-radius:14px;padding:10px 8px;text-align:center}
+  .cbox svg{width:54px;height:40px;display:block;margin:0 auto 4px;fill:none;stroke:#1d5a40;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .cbox b{display:block;font-size:13px;color:#1f3b2c}
+  .cbox small{display:block;font-size:11.5px;color:#6d7c72;margin-top:2px}
+  .ptable{background:#fff;border-radius:14px;padding:4px 10px;box-shadow:0 3px 10px rgba(40,60,45,.07)}
+  .prow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #e6e0d0;font-size:13.5px}
+  .prow:last-child{border-bottom:0}
+  .prow canvas{width:34px;height:34px;flex:0 0 34px}
+  .prow span{flex:1;color:#2b3f34}
+  .prow b{font-variant-numeric:tabular-nums;font-size:14px}
+  .prow b.up{color:#1d7a4e}
+  .prow b.down{color:#b3412f}
+  .prow b.zero{color:#8a3b2f;font-size:12.5px}
+  .why{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+  .why li{background:#f4eddd;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5;color:#2b3f34}
+  .why li b{color:#1d5a40}
+  .posters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .posters div{border-radius:10px;padding:9px 8px;font-size:12px;line-height:1.45;text-align:center;font-weight:700}
+  .posters .p1{background:#f3e2c7;color:#7a5a26}
+  .posters .p2{background:#dcecdd;color:#1d5a40}
+  #btn-how{background:rgba(253,248,236,.92);border:0;border-radius:50%;width:34px;height:34px;font-size:17px;font-weight:900;
+    color:#1d5a40;box-shadow:0 2px 0 rgba(24,36,32,.10);pointer-events:auto;cursor:pointer;font-family:inherit}
+  .ghost{background:#f3ead6;color:#1f3b2c;border:0;border-radius:14px;padding:11px 16px;font:inherit;font-size:15px;font-weight:800;
+    box-shadow:0 3px 0 #ded1b6;cursor:pointer;margin-top:8px}
   .panel p{margin:6px 0;font-size:14.5px;color:#41524a;line-height:1.6}
   .btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
   button.big{border:0;border-radius:16px;padding:18px 18px;font:inherit;font-size:20px;font-weight:800;letter-spacing:.2px;
@@ -109,6 +143,7 @@
     <div class="pill"><small>نقاط</small> <span id="score">٠</span></div>
     <div class="pill"><small>عربة</small> <span id="cart">٠</span></div>
     <div id="timewrap"><div id="timefill"></div></div>
+    <button id="btn-how" type="button" aria-label="إزاي تلعب" title="إزاي تلعب">؟</button>
     <button id="mute" type="button" aria-label="الصوت">🔊</button>
   </div>
 </div>
@@ -138,12 +173,54 @@
     </div>
     <div class="btns">
       <button class="big" id="btn-play" type="button">يلا نلعب</button>
+      <button class="ghost" id="btn-how-start" type="button">إزاي تلعب؟</button>
     </div>
     <p class="note">مفيش حساب ومفيش تنزيل. الصوت يشتغل لما تدوس «يلا نلعب».</p>
   </div>
 </section>
 
 <!-- النهاية -->
+<!-- إزاي تلعب -->
+<section id="sc-how" class="screen">
+  <div class="panel">
+    <h2>إزاي تلعب</h2>
+    <p class="lead">ميدو بيمشي في السوبر ماركت. ساعده يجمع المنتجات السليمة في العربية، وياخد <b>الفاتورة</b>، ويعدّي من <b>الإعلانات المضللة</b>.</p>
+
+    <h3>التحكم</h3>
+    <div class="ctrl">
+      <div class="cbox">
+        <svg viewBox="0 0 64 44" aria-hidden="true"><path d="M12 22h40"/><path d="M20 14l-8 8 8 8"/><path d="M44 14l8 8-8 8"/></svg>
+        <b>اسحب يمين أو شمال</b><small>عشان تغيّر الطريق</small>
+      </div>
+      <div class="cbox">
+        <svg viewBox="0 0 64 44" aria-hidden="true"><path d="M32 40V8"/><path d="M22 18l10-10 10 10"/><path d="M14 40h36" stroke-dasharray="4 5"/></svg>
+        <b>اسحب لفوق</b><small>عشان تنط فوق الإعلان</small>
+      </div>
+    </div>
+
+    <h3>النقاط</h3>
+    <div class="ptable" id="ptable"></div>
+
+    <h3>ليه الكلام ده مهم؟</h3>
+    <ul class="why">
+      <li><b>خد فاتورتك</b> — من غير الفاتورة مش هتعرف ترجّع أو تستبدل حاجة.</li>
+      <li><b>ابعد عن الإعلانات المضللة</b> — مش كل حاجة مكتوبة في الإعلان حقيقية.</li>
+      <li><b>اختار الأكل الصحي</b> — المنتج الصحي بياخد أعلى نقط.</li>
+      <li><b>الجهاز معاك</b> — الخط الساخن ١٩٥٨٨ بيحميك لو حصلت مشكلة.</li>
+    </ul>
+
+    <h3>البوسترات على الحيطة</h3>
+    <div class="posters">
+      <div class="p1">سياسة الاستبدال والاسترجاع<br>حقك — اسأل عن سياسة المتجر</div>
+      <div class="p2">الخط الساخن<br>١٩٥٨٨</div>
+    </div>
+
+    <div class="btns">
+      <button class="big" id="btn-how-close" type="button">تمام، يلا نلعب</button>
+    </div>
+  </div>
+</section>
+
 <section id="sc-end" class="screen">
   <div class="panel">
     <h2 id="end-title">خلصت الجولة!</h2>
@@ -299,7 +376,7 @@
     G = {
       running:false, over:false, t:0, left:ROUND_SECONDS,
       score:0, cart:0, receipts:0, missedReceipts:0, dodged:0, hits:0, damaged:0,
-      lane:1, laneF:1, cartF:1, runPhase:0, land:0, jump:0, vy:0, ground:true, speed:0.5,
+      lane:1, laneF:1, cartF:1, paused:false, runPhase:0, land:0, jump:0, vy:0, ground:true, speed:0.5,
       objs:[], spawnAt:0.4, receiptAt:6, shake:0, toasts:[], pops:[], bursts:[], stumble:0,
       startedAt:0, paused:false
     };
@@ -340,7 +417,7 @@
 
   /* ---------- التحديث ---------- */
   function update(dt){
-    if (!G.running || G.over) return;
+    if (!G.running || G.over || G.paused) return;
     G.t += dt; G.left -= dt;
     // يبدأ هادي لطفل ٧ سنين ويزيد بالتدريج
     G.speed = 0.50 + Math.min(0.46, G.t * 0.0075);
@@ -1002,6 +1079,83 @@
   }
 
   document.getElementById("btn-play").addEventListener("click", play);
+
+  /* ---------- صفحة «إزاي تلعب» ---------- */
+  var howFrom = "start";
+  function iconCanvas(kind, size){
+    var c = document.createElement("canvas");
+    c.width = size * 2; c.height = size * 2;
+    c.style.width = size + "px"; c.style.height = size + "px";
+    var g = c.getContext("2d"); g.scale(2, 2);
+    var old = ctx; ctx = g;
+    try{
+      if (kind === "receipt" || kind === "missReceipt"){
+        g.fillStyle = "#ffffff"; g.strokeStyle = "#b9c2bd"; g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(size*0.16, size*0.12); g.lineTo(size*0.84, size*0.12);
+        g.lineTo(size*0.84, size*0.80);
+        for (var i=4;i>=0;i--){ g.lineTo(size*(0.16 + i*0.17), size*0.88); g.lineTo(size*(0.16 + (i-1)*0.17 + 0.085), size*0.80); }
+        g.closePath(); g.fill(); g.stroke();
+        g.strokeStyle = "#7f9287"; g.lineWidth = 1.4;
+        for (var k=0;k<3;k++){ g.beginPath(); g.moveTo(size*0.26, size*(0.28+k*0.14)); g.lineTo(size*0.74, size*(0.28+k*0.14)); g.stroke(); }
+        if (kind === "missReceipt"){ g.strokeStyle = "#c8402f"; g.lineWidth = 2.6; g.beginPath(); g.moveTo(size*0.14,size*0.14); g.lineTo(size*0.86,size*0.86); g.stroke(); }
+        else { g.strokeStyle = "#1d7a4e"; g.lineWidth = 2.6; g.beginPath(); g.moveTo(size*0.62,size*0.62); g.lineTo(size*0.72,size*0.74); g.lineTo(size*0.9,size*0.5); g.stroke(); }
+      } else if (kind === "ad"){
+        g.fillStyle = "#3b3b46"; g.fillRect(size*0.10, size*0.16, size*0.80, size*0.62);
+        g.fillStyle = "#cfe8ef"; g.fillRect(size*0.18, size*0.24, size*0.64, size*0.44);
+        g.strokeStyle = "#3b3b46"; g.lineWidth = 2; g.lineCap = "round";
+        g.beginPath(); g.moveTo(size*0.38, size*0.16); g.lineTo(size*0.28, size*0.04); g.stroke();
+        g.beginPath(); g.moveTo(size*0.62, size*0.16); g.lineTo(size*0.72, size*0.04); g.stroke();
+        g.fillStyle = "#3b3b46"; g.fillRect(size*0.38, size*0.78, size*0.24, size*0.08);
+        g.strokeStyle = "#c8402f"; g.lineWidth = 3.2;
+        g.beginPath(); g.moveTo(size*0.16, size*0.10); g.lineTo(size*0.84, size*0.80); g.stroke();
+      } else {
+        var pr = PRODUCTS.filter(function(p){ return p.k === kind; })[0];
+        drawProduct(pr, size*0.10, size*0.06, size*0.80, size*0.88);
+      }
+    } finally { ctx = old; }
+    return c;
+  }
+  function buildHowTable(){
+    var box = document.getElementById("ptable");
+    if (box.dataset.built) return;
+    var rows = [
+      {k:"healthy",    t:"صحي: لبن، مياه، فاكهة",        v:"+٥٠", c:"up"},
+      {k:"staple",     t:"أساسي: عيش، أرز، جبنة",         v:"+٢٠", c:"up"},
+      {k:"junk",       t:"غير صحي: شيبسي، بسكويت",        v:"+٥",  c:"up"},
+      {k:"damaged",    t:"بايت أو بدون ملصق",              v:"−١٠", c:"down"},
+      {k:"receipt",    t:"خدت الفاتورة",                    v:"+١٥٠", c:"up"},
+      {k:"missReceipt",t:"فوّتت الفاتورة",                  v:"−١٠٠", c:"down"},
+      {k:"ad",         t:"خبطت في إعلان مضلل",              v:"الجولة تخلص", c:"zero"}
+    ];
+    rows.forEach(function(r){
+      var row = document.createElement("div"); row.className = "prow";
+      row.appendChild(iconCanvas(r.k, 34));
+      var sp = document.createElement("span"); sp.textContent = r.t; row.appendChild(sp);
+      var b = document.createElement("b"); b.className = r.c; b.dir = "ltr"; b.textContent = r.v; row.appendChild(b);
+      box.appendChild(row);
+    });
+    box.dataset.built = "1";
+  }
+  function openHow(from){
+    howFrom = from || "start";
+    buildHowTable();
+    document.getElementById("btn-how-close").textContent = howFrom === "play" ? "كمّل اللعب" : "تمام، يلا نلعب";
+    if (G && G.running && !G.over) G.paused = true;
+    document.getElementById("sc-start").classList.remove("on");
+    document.getElementById("sc-how").classList.add("on");
+  }
+  function closeHow(){
+    document.getElementById("sc-how").classList.remove("on");
+    if (howFrom === "play"){
+      if (G) G.paused = false;
+    } else {
+      document.getElementById("sc-start").classList.add("on");
+    }
+  }
+  document.getElementById("btn-how-start").addEventListener("click", function(){ openHow("start"); });
+  document.getElementById("btn-how").addEventListener("click", function(){ openHow("play"); });
+  document.getElementById("btn-how-close").addEventListener("click", closeHow);
   document.getElementById("btn-again").addEventListener("click", play);
   document.getElementById("mute").addEventListener("click", function(){
     muted = !muted; this.textContent = muted ? "🔇" : "🔊";
