@@ -181,7 +181,10 @@
   var W = 0, H = 0, DPR = 1, horizonY = 0, playerY = 0;
   var bgPlate = null, vigPlate = null;
 
+  var plateW = 0, plateH = 0;
+  function platesReady(){ return bgPlate && plateW === W && plateH === H && W > 2 && H > 2; }
   function buildPlates(){
+    plateW = W; plateH = H;
     var b = document.createElement("canvas");
     b.width = Math.max(1, Math.round(W*DPR)); b.height = Math.max(1, Math.round(H*DPR));
     var g = b.getContext("2d"); g.setTransform(DPR,0,0,DPR,0,0);
@@ -278,10 +281,10 @@
 
   var LANE_X = [-0.34, 0, 0.34];   // نسبة من عرض الشاشة عند اللاعب
   function project(z, lane){
-    var depth = Math.max(0, 1 - z);          // 0 بعيد … 1 عند اللاعب
+    var depth = Math.max(0, 1 - Math.min(z, 1));   // العنصر اللي عدّ اللاعب مايكبرش أكتر من حجمة عند اللاعب
     var e = Math.pow(depth, 1.7);
     var y = horizonY + (playerY - horizonY) * e;
-    var s = 0.16 + e * 0.94;
+    var s = Math.min(1.14, 0.16 + e * 0.94);
     var x = W/2 + (lane - 1) * 0.34 * W * s;
     return {x:x, y:y, s:s, e:e};
   }
@@ -341,7 +344,7 @@
     if (G.spawnAt <= 0){
       var r = Math.random();
       spawn(r < 0.72 ? "product" : "ad");
-      G.spawnAt = Math.max(0.30, 0.78 - G.t*0.0075);
+      G.spawnAt = Math.max(0.33, 0.78 - G.t*0.0072);
     }
     G.receiptAt -= dt;
     if (G.receiptAt <= 0){ spawnReceipt(); G.receiptAt = 10 + Math.random()*3; }
@@ -621,6 +624,8 @@
     if (G && G.shake > 0){
       ctx.translate((Math.random()-0.5)*G.shake*0.5, (Math.random()-0.5)*G.shake*0.5);
     }
+    if (!platesReady()) buildPlates();
+    if (bgPlate) ctx.drawImage(bgPlate, 0, 0, W, H);   // الحيطة والأرض والضباب في لوحة واحدة
     drawBackWall(t);
     drawShelves(t);
     drawFloor(t);
@@ -630,7 +635,7 @@
       drawHero(t);
       drawBursts();
       drawPops();
-      if (vigPlate) ctx.drawImage(vigPlate, 0, 0, W, H);
+      if (platesReady() && vigPlate) ctx.drawImage(vigPlate, 0, 0, W, H);
     }
     ctx.restore();
   }
@@ -655,22 +660,17 @@
       ctx.globalAlpha = a;
       ctx.font = "900 " + Math.round(Math.min(W*0.055, 22)) + "px 'Noto Kufi Arabic',Tahoma,sans-serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,255,255,.9)";
-      ctx.strokeText(pp.text, pp.x, pp.y);
+      var tw = ctx.measureText(pp.text).width, ph2 = Math.round(Math.min(W*0.055, 22)) + 8;
+      ctx.fillStyle = "rgba(255,255,255,.92)";
+      roundRect(pp.x - tw/2 - 7, pp.y - ph2/2, tw + 14, ph2, ph2/2); ctx.fill();
+      ctx.strokeStyle = pp.color; ctx.lineWidth = 1.6;
+      roundRect(pp.x - tw/2 - 7, pp.y - ph2/2, tw + 14, ph2, ph2/2); ctx.stroke();
       ctx.fillStyle = pp.color; ctx.fillText(pp.text, pp.x, pp.y);
       ctx.restore();
     }
   }
 
   function drawBackWall(t){
-    var g = ctx.createLinearGradient(0,0,0,horizonY);
-    g.addColorStop(0, "#f3ead6"); g.addColorStop(1, "#e3d3b4");
-    ctx.fillStyle = g; ctx.fillRect(0,0,W,horizonY);
-    // شريط علوي هادي ورا شريط النقاط
-    var scrim = ctx.createLinearGradient(0, 0, 0, horizonY*0.42);
-    scrim.addColorStop(0, "rgba(243,234,214,.97)");
-    scrim.addColorStop(1, "rgba(243,234,214,0)");
-    ctx.fillStyle = scrim; ctx.fillRect(0, 0, W, horizonY*0.42);
     // بوسترات
     var pw = Math.min(180, W*0.30), ph = Math.min(pw*0.42, horizonY*0.22), gap = W*0.10;
     var scroll = (t*14) % (pw + gap);
@@ -754,18 +754,18 @@
       if (zB <= zA) continue;
       var a1 = project(zA,-0.55), b1 = project(zA,2.55), a2 = project(zB,-0.55), b2 = project(zB,2.55);
       if (i % 2 === 0){
-        ctx.fillStyle = "rgba(255,255,255,.16)";
+        ctx.fillStyle = "rgba(255,255,255,.12)";
         ctx.beginPath(); ctx.moveTo(a1.x,a1.y); ctx.lineTo(b1.x,b1.y);
         ctx.lineTo(b2.x,b2.y); ctx.lineTo(a2.x,a2.y); ctx.closePath(); ctx.fill();
       }
       ctx.beginPath(); ctx.moveTo(a1.x,a1.y); ctx.lineTo(b1.x,b1.y);
-      ctx.strokeStyle = "rgba(255,255,255,.24)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.15)"; ctx.lineWidth = 1; ctx.stroke();
     }
 
     for (var l=0;l<=2;l++){
       var far = project(1,l), near = project(-0.6,l);
       ctx.beginPath(); ctx.moveTo(far.x,far.y); ctx.lineTo(near.x,near.y);
-      ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.30)"; ctx.lineWidth = 1.6; ctx.stroke();
     }
   }
 
@@ -1044,7 +1044,7 @@
   window.__medoState = function(){
     if (!G) return null;
     return {lane:G.lane, ground:G.ground, over:G.over, left:Math.round(G.left), score:G.score, cart:G.cart, receipts:G.receipts,
-      objs:G.objs.map(function(o){ return {k:o.kind, l:o.lane, z:o.z, n:o.p?o.p.k:""}; })};
+      objs:G.objs.map(function(o){ return {k:o.kind, l:o.lane, z:o.z, n:o.p?o.p.k:""}; }), bursts:G.bursts.length, pops:G.pops.length};
   };
 })();
 </script>
